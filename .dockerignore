@@ -1,0 +1,7 @@
+# Build output and run data from the host must not end up in the image:
+# a host-built bin/ would make "make all" skip compiling in the container.
+bin/
+work/
+*.o
+*.so
+.git/
