@@ -86,7 +86,7 @@ SLA by courier (`SLARPT.txt`):
 ```
  KURIRSKA SLUZBA         UKUPNO ISPORUCENO NA VRIJEME      KASNO    VRACENO     U TOKU % NA VRIJ. PROSJ.DANA
  BRZ BRZA POSTA               5          2          1          1          0          3      50.0%        3.5
- CIT CITY KURIR               5          3          2          1          0          2      66.7%        2.0
+ CIT CITY KURIR               5          3          1          2          0          2      33.3%        2.0
  EUP EUROPAKET                5          2          2          0          1          2     100.0%        4.0
 ```
 
