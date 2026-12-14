@@ -1,0 +1,29 @@
+# PACKTRACK - GitLab CI: kompajliranje, testovi, izvještaji kao artefakti
+image: ubuntu:24.04
+
+stages:
+  - build
+  - test
+
+before_script:
+  - apt-get update -qq
+  - apt-get install -y -qq --no-install-recommends gnucobol make diffutils > /dev/null
+
+build:
+  stage: build
+  script:
+    - make all
+  artifacts:
+    paths:
+      - bin/
+    expire_in: 1 day
+
+test:
+  stage: test
+  script:
+    - make test
+  artifacts:
+    when: always
+    paths:
+      - work/
+    expire_in: 1 week
