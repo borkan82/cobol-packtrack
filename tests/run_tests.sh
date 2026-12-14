@@ -9,6 +9,8 @@
 #    ništa promijeniti (nijedan događaj, nijedno obavještenje).
 # 3. Datoteka kurira BRZ sa pogrešnim kontrolnim zbirom: serija se
 #    odbacuje (RC=8), a ostali kuriri se normalno obrađuju.
+# 4. Neispravan format PKT_RUN_DATE prekida posao (RC=12), umjesto
+#    da se tiho radi sa današnjim datumom.
 #======================================================================
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -68,6 +70,21 @@ then
 else
     fail "ocekivan MAXCC=8 i nastavak obrade, dobijen RC=$RC"
 fi
+
+echo "TEST 4: neispravan format PKT_RUN_DATE prekida obradu"
+for bad in 2020-05-09 202005091 2020059; do
+    mkdir -p "$WORK/baddate"
+    run_job "$WORK/baddate.log" PKT_WORK="$WORK/baddate" PKT_FRESH=Y \
+        PKT_RUN_DATE="$bad"
+    RC=$?
+    if [ "$RC" -eq 12 ] \
+       && grep -q "NEISPRAVAN PKT_RUN_DATE" "$WORK/baddate.log"
+    then
+        pass "PKT_RUN_DATE=$bad odbijen (RC=12)"
+    else
+        fail "PKT_RUN_DATE=$bad: ocekivan RC=12, dobijen RC=$RC"
+    fi
+done
 
 echo
 if [ "$FAILS" -eq 0 ]; then

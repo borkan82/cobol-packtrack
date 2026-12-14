@@ -5,14 +5,25 @@
       *----------------------------------------------------------------*
       * DATUM OBRADE IZ VARIJABLE PKT_RUN_DATE (GGGGMMDD), INAČE
       * SISTEMSKI DATUM - DA SE OBRADA MOŽE PONOVITI ZA BILO KOJI DAN.
+      * AKO JE PKT_RUN_DATE ZADAN, A NIJE TAČNO 8 CIFARA, OBRADA SE
+      * PREKIDA (RC=12) - NE RADI SE TIHO SA DANAŠNJIM DATUMOM.
       *================================================================*
        8900-GET-RUN-DATE.
+           MOVE SPACES TO WS-ENV-DATE
            ACCEPT WS-ENV-DATE FROM ENVIRONMENT 'PKT_RUN_DATE'
-           IF WS-ENV-DATE IS NUMERIC
-               MOVE WS-ENV-DATE TO WS-RUN-DATE
-           ELSE
-               MOVE FUNCTION CURRENT-DATE (1:8) TO WS-RUN-DATE
-           END-IF
+           EVALUATE TRUE
+               WHEN WS-ENV-DATE = SPACES
+                   MOVE FUNCTION CURRENT-DATE (1:8) TO WS-RUN-DATE
+               WHEN WS-ENV-DATE (1:8) IS NUMERIC
+                AND WS-ENV-DATE (9:) = SPACES
+                   MOVE WS-ENV-DATE (1:8) TO WS-RUN-DATE
+               WHEN OTHER
+                   DISPLAY '*** NEISPRAVAN PKT_RUN_DATE: "'
+                           FUNCTION TRIM (WS-ENV-DATE)
+                           '" (OCEKIVANO GGGGMMDD)'
+                   MOVE 12 TO RETURN-CODE
+                   STOP RUN
+           END-EVALUATE
            IF FUNCTION TEST-DATE-YYYYMMDD (WS-RUN-DATE) NOT = ZERO
                DISPLAY '*** NEISPRAVAN DATUM OBRADE: ' WS-RUN-DATE
                MOVE 12 TO RETURN-CODE
