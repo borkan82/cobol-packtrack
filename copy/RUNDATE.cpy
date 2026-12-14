@@ -4,7 +4,8 @@
       * KORISTI SE ZAJEDNO SA PARAGRAFIMA IZ GETDATE.
       *================================================================*
        01  WS-RUN-DATE-AREA.
-           05  WS-ENV-DATE             PIC X(08)   VALUE SPACES.
+      *    ŠIRE OD 8 - DA SE PREDUGA VRIJEDNOST ODBIJE, A NE ODSIJEČE
+           05  WS-ENV-DATE             PIC X(20)   VALUE SPACES.
            05  WS-RUN-DATE             PIC 9(08).
            05  WS-RUN-INT              PIC S9(09)  COMP.
            05  WS-RUN-DATE-TXT         PIC X(10).
