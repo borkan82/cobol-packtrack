@@ -1,0 +1,3 @@
+# Always LF: Makefile recipes, shell scripts and the byte-compared
+# golden files in tests/expected break with CRLF.
+* text=auto eol=lf
